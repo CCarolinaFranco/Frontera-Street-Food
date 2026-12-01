@@ -21,12 +21,19 @@ html{
   box-sizing: border-box;
   font-family: var(--text-defaul);
 }
-
 body {
-  background: url('../img/IMG-20231110-WA0060.jpg')center/cover no-repeat;
-  background-color: var(--color-background); 
-
+  background-color: #0b0b0b;
 }
+
+/* fondo topográfico: fijo y del tamaño de la pantalla */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('../img/IMG-20231110-WA0060.jpg') center / cover no-repeat;
+}
+
 
 .titulos {
   font-size: 40px;
@@ -493,68 +500,67 @@ body {
 
 /* seccion despensa somos y merch */
 
-.desp-somos-merch{
-
+.desp-somos-merch {
   display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
-.d-s-m{
-flex-grow: 1;
-overflow: hidden;
-position: relative;
-height: 250px;
-
-} 
-
-.imagen-dsm{
- position: absolute;
-  height: 100%;
-  left: 50%;
-  transform: translateX(-50%); 
-
-  width: 100%; /* Adjust width */
-  object-fit: cover; /* Maintain aspect ratio */
-
+.d-s-m {
+  flex: 1 1 0;
+  position: relative;
+  overflow: hidden;
+  height: 320px;
 }
 
-.info-d-s-m{
+.imagen-dsm {
   position: absolute;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.5);
-  transition: all 0.3s;
+  object-fit: cover;
+  transition: transform 0.6s;
 }
 
-.info-d-s-m p{
-  font-size: 15px;
+.d-s-m:hover .imagen-dsm {
+  transform: scale(1.05);
+}
+
+.info-d-s-m {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 30px;
+  background: rgba(0, 0, 0, 0.6);
+  transition: background 0.3s;
+}
+
+.d-s-m:hover .info-d-s-m {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.info-d-s-m span {
+  font-size: 28px;
   color: var(--color-primario);
-  font-weight: 100;
-  transition: all 0.3s;
-  
 }
 
-.info-d-s-m:hover{
-  background: rgba(0,0,0,0.25);
+.h3-m-s-d {
+  color: #fff;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 10px 0;
 }
 
-.info-d-s-m:hover p{
-  transform: translateY(10px);
+.txt-dsm {
+  color: #e6e2da;
+  font-size: 16px;
+  line-height: 1.4;
+  max-width: 340px;
 }
 
-.txt-dsm{
-  margin-left: 20px;
-  margin-right: 20px;
-}
-
-.h3-m-s-d{
-  margin-top: 10px;
-}
 
 /* seccion contacto */
 
@@ -1066,4 +1072,30 @@ footer{
   width: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+}
+/* separador con el logo entre equipo y despensa/somos/merch */
+.divisor {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 70px 80px;
+}
+
+.divisor::before,
+.divisor::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-primario);
+}
+
+.divisor img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+}
+
+.desp-somos-merch {
+  gap: 20px;
+  padding: 0 40px;
 }
