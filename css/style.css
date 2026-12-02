@@ -1099,3 +1099,115 @@ footer{
   gap: 20px;
   padding: 0 40px;
 }
+
+/* slider: tamaños de los textos de los platos */
+.descripcion-productos {
+  width: 30%;
+}
+
+.descripcion-productos h2 {
+  font-size: clamp(18px, 1.6vw, 26px);
+  text-transform: capitalize;
+}
+
+.descripcion-productos h1 {
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1.1;
+  margin: 5px 0 15px;
+}
+
+.descripcion-productos p {
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: left;
+  margin-bottom: 25px;
+}
+/* flechas del slider ocultas al principio y al final */
+.contenedor-principal .oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+/* contacto: sin alto fijo, solo el espacio necesario */
+#contacto {
+  height: auto;
+  padding: 60px 60px 80px;
+}
+
+/* footer: línea verde arriba y datos siempre visibles */
+footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px 50px;
+  padding: 28px 40px;
+  border-top: 1px solid var(--color-primario);
+}
+
+.sociales-metodo {
+  width: auto;
+  height: auto;
+  background: none;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sociales-metodo i {
+  position: static;
+  width: auto;
+  height: auto;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--color-primario);
+}
+
+.sociales-metodo i:hover {
+  transform: none;
+}
+
+.sociales-metodo span {
+  position: static;
+  width: auto;
+  padding: 0;
+  background: none;
+  transform: none;
+  opacity: 1;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-texto);
+}
+
+/* logos más grandes */
+.menu-principal {
+  height: 100px;
+}
+
+.logo img {
+  width: 100px;
+  height: 100px;
+}
+
+.divisor img {
+  width: 110px;
+  height: 110px;
+}
+/* menú: letras e íconos de redes más grandes */
+.menu-bar {
+  align-items: center;
+}
+
+.menu-bar .enlaces ul li a {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.menu-bar .sociales a {
+  font-size: 24px;
+  padding: 0 12px;
+}
+
+/* al hacer clic en los íconos de Bienvenidos, mostrar también el separador */
+.d-s-m {
+  scroll-margin-top: 260px;
+}

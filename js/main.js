@@ -123,3 +123,15 @@ function handleClickLogoTop(e){
 
 }
 logoTop.addEventListener("click", handleClickLogoTop);
+// flechas del slider: ocultar la que no sirve
+
+function actualizarFlechas() {
+    const alPrincipio = contenedor.scrollLeft <= 5;
+    const alFinal = contenedor.scrollLeft + contenedor.offsetWidth >= contenedor.scrollWidth - 5;
+
+    btnIzquierda.classList.toggle("oculto", alPrincipio);
+    btnDerecha.classList.toggle("oculto", alFinal);
+}
+
+contenedor.addEventListener("scroll", actualizarFlechas);
+actualizarFlechas();
