@@ -135,3 +135,24 @@ function actualizarFlechas() {
 
 contenedor.addEventListener("scroll", actualizarFlechas);
 actualizarFlechas();
+
+
+// menú del celular: abrir y cerrar
+
+const menuBar = document.querySelector(".menu-bar");
+const btnMenuAbrir = document.querySelector("#btnManuOpen");
+const btnMenuCerrar = document.querySelector("#btnMenuClose");
+
+btnMenuAbrir.addEventListener("click", function () {
+    menuBar.classList.add("active");
+});
+
+btnMenuCerrar.addEventListener("click", function () {
+    menuBar.classList.remove("active");
+});
+
+document.querySelectorAll(".enlaces a").forEach(function (enlace) {
+    enlace.addEventListener("click", function () {
+        menuBar.classList.remove("active");
+    });
+});

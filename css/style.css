@@ -1211,3 +1211,223 @@ footer {
 .d-s-m {
   scroll-margin-top: 260px;
 }
+
+/* celular: barra de menú, servicios y equipo */
+@media screen and (max-width: 650px) {
+  /* barra de arriba con fondo, logo más chico */
+  .menu-principal {
+    height: 70px;
+    padding: 0 20px;
+    background: rgba(11, 11, 11, 0.92);
+    border-bottom: 1px solid var(--color-primario);
+  }
+
+  .logo img {
+    width: 56px;
+    height: 56px;
+  }
+
+  /* servicios: lista simple, ícono a la izquierda */
+  .servicios-container {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+    gap: 25px;
+    padding: 0 25px;
+  }
+
+  .calidad, .ingredientes, .rapidez, .delivery {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    column-gap: 18px;
+    align-items: center;
+  }
+
+  .item p:first-child {
+    grid-row: span 2;
+  }
+
+  .item span {
+    width: 64px;
+    font-size: 26px;
+    padding: 14px;
+    border-width: 3px;
+  }
+
+  .item .titulo-item,
+  .item .texto-item {
+    text-align: left;
+    padding: 0;
+  }
+
+  .item .texto-item {
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  /* equipo: una persona por fila, nombre siempre visible */
+  #equipo {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .persona {
+    height: 420px;
+    flex: none;
+  }
+
+  .persona-imagen {
+    filter: none;
+  }
+
+  .persona-info {
+    opacity: 1;
+    bottom: 0;
+    padding: 60px 0 20px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  }
+
+  .persona-info h2 {
+    font-size: 28px;
+  }
+
+  .persona-info p {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+}
+/* ajustes para celular */
+@media screen and (max-width: 650px) {
+  .descripcion-productos {
+    width: 85%;
+  }
+
+  .desp-somos-merch {
+    padding: 0 20px;
+  }
+
+  .d-s-m {
+    flex: none;
+    width: 100%;
+    height: 260px;
+  }
+
+  .divisor {
+    padding: 50px 30px;
+  }
+
+  #contacto {
+    padding: 40px 20px 60px;
+  }
+
+  #formulario {
+    width: 100%;
+  }
+
+  .menu-principal {
+    z-index: 100;
+  }
+
+  .menu-bar.active {
+    transform: translateX(0);
+  }
+}
+
+/* celular: arreglos finos */
+@media screen and (max-width: 650px) {
+  /* barra sin línea y más espacio antes de la foto */
+  .menu-principal {
+    border-bottom: none;
+  }
+
+  .container-productos {
+    justify-content: flex-start;
+    padding-top: 115px;
+  }
+
+  /* flechas a la mitad de la foto */
+  .contenedor-principal #btn-izquierda,
+  .contenedor-principal #btn-derecha {
+    height: 50px;
+    top: calc(80px + 32.5vw);
+  }
+
+  /* botón "Solicítala aquí" centrado */
+  .descripcion-productos .btn {
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* servicios: que entre todo (Merch incluido) */
+  #servicios {
+    height: auto;
+    padding: 40px 0 60px;
+  }
+}
+/* tablet vertical (entre 651 y 850 px de ancho) */
+@media screen and (min-width: 651px) and (max-width: 850px) {
+  .descripcion-productos {
+    width: 70%;
+  }
+
+  #servicios {
+    height: auto;
+    padding: 40px 40px 80px;
+  }
+
+  #equipo {
+    height: auto;
+    flex-direction: column;
+  }
+
+  .persona {
+    height: 520px;
+    flex: none;
+  }
+
+  .persona-imagen {
+    filter: none;
+  }
+
+  .persona-info {
+    opacity: 1;
+    bottom: 0;
+    padding: 60px 0 20px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  }
+
+  .desp-somos-merch {
+    flex-direction: column;
+    padding: 0 40px;
+  }
+
+  .d-s-m {
+    flex: none;
+    width: 100%;
+    height: 280px;
+  }
+}
+
+/* tablet horizontal (entre 851 y 1100 px de ancho) */
+@media screen and (min-width: 851px) and (max-width: 1100px) {
+  .h3-m-s-d {
+    font-size: 20px;
+  }
+
+  .txt-dsm {
+    font-size: 14px;
+  }
+}
+
+/* slider: cada foto siempre "encaja" entera en la pantalla */
+.slider {
+  scroll-snap-type: x mandatory;
+}
+
+.container-productos {
+  scroll-snap-align: start;
+}
