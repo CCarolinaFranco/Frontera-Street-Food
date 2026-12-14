@@ -1431,3 +1431,165 @@ footer {
 .container-productos {
   scroll-snap-align: start;
 }
+
+/* sección nuestros locales + eventos */
+#servicios {
+  height: auto;
+  padding: 120px 60px 100px;
+}
+
+.locales-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 50px auto 0;
+}
+
+.local {
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 11, 11, 0.85);
+  border: 1px solid rgba(129, 141, 121, 0.4);
+}
+
+.local-imagen {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.local-imagen video,
+.local-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.local-imagen.sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('../img/IMG-20231110-WA0062.jpg') center / cover;
+  color: #cfd8cc;
+  font-style: italic;
+  font-size: 20px;
+}
+
+.local-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 35px 35px;
+}
+
+.local-nombre {
+  font-size: 34px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.local-tipo {
+  margin: 4px 0 15px;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--color-primario);
+}
+
+.local-texto {
+  margin-bottom: 20px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #d9d6cf;
+}
+
+.local-datos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px;
+}
+
+.local-datos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #d9d6cf;
+}
+
+.local-datos i {
+  width: 18px;
+  text-align: center;
+  color: var(--color-primario);
+}
+
+.local-datos a {
+  color: #d9d6cf;
+}
+
+.local-btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.eventos {
+  position: relative;
+  max-width: 1200px;
+  margin: 50px auto 0;
+  padding: 50px 40px;
+  text-align: center;
+  background: url('../img/6@2x.png') center / cover;
+}
+
+.eventos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.eventos > * {
+  position: relative;
+}
+
+.eventos i {
+  font-size: 40px;
+  color: #fff;
+}
+
+.eventos h3 {
+  margin: 15px 0 10px;
+  font-size: 30px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.eventos p {
+  max-width: 600px;
+  margin: 0 auto 25px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #eee;
+}
+
+/* locales en tablet y celular: una tarjeta debajo de la otra */
+@media screen and (max-width: 850px) {
+  #servicios {
+    padding: 100px 20px 60px;
+  }
+
+  .locales-container {
+    grid-template-columns: 1fr;
+  }
+
+  .local-info {
+    padding: 25px;
+  }
+
+  .eventos {
+    padding: 40px 25px;
+  }
+}
