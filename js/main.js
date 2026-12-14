@@ -1,6 +1,6 @@
 "use strict";
 
-console.log("holis");
+
 
 // slider de productos
 
@@ -39,39 +39,54 @@ btnIzquierda.addEventListener("click", handleClickIzquierda);
 
 //validacion de formulario
 
-function validar(e){
-    let inputNameValue =inputName.value;
-    let inputEmailValue = inputEmail.value;
-    let inputCommentsValue =inputComments.value;
+function mostrarAlerta(alerta) {
+    alerta.classList.remove("hide");
+    alerta.classList.add("show");
 
-    if(inputNameValue === "" || inputEmailValue === "" || inputCommentsValue === "" ){
-        e.preventDefault();
-        alertError.classList.remove("hide");
-        alertError.classList.add("show");
+    setTimeout(function () {
+        alerta.classList.remove("show");
+        alerta.classList.add("hide");
+    }, 3000);
+}
 
-        setTimeout(function(){
-            alertError.classList.remove("show");
-            alertError.classList.add("hide");  
-        }, 2000);
+async function validar(e) {
+    e.preventDefault();
 
+    const textoError = alertError.querySelector(".msg");
 
-    }
-    else{
-        e.preventDefault();
-        alertSuccess.classList.remove("hide");
-        alertSuccess.classList.add("show");
-
-        setTimeout(function(){
-            alertSuccess.classList.remove("show");
-            alertSuccess.classList.add("hide");  
-        }, 2000);
-
-            inputName.value = ""; // Clear the input values
-            inputEmail.value = "";
-            inputComments.value = "";
-
+    // 1. revisar que no haya campos vacíos
+    if (inputName.value === "" || inputEmail.value === "" || inputComments.value === "") {
+        textoError.textContent = "Error: completa todos los campos.";
+        mostrarAlerta(alertError);
+        return;
     }
 
+    // 2. enviar el mensaje a Formspree
+    const botonEnviar = formulario.querySelector('input[type="submit"]');
+    botonEnviar.disabled = true;
+    botonEnviar.value = "Enviando...";
+
+    try {
+        const respuesta = await fetch(formulario.action, {
+            method: "POST",
+            body: new FormData(formulario),
+            headers: { "Accept": "application/json" }
+        });
+
+        if (respuesta.ok) {
+            mostrarAlerta(alertSuccess);
+            formulario.reset();
+        } else {
+            textoError.textContent = "Error: no se pudo enviar. Intenta de nuevo.";
+            mostrarAlerta(alertError);
+        }
+    } catch (error) {
+        textoError.textContent = "Error: revisa tu conexión e intenta de nuevo.";
+        mostrarAlerta(alertError);
+    }
+
+    botonEnviar.disabled = false;
+    botonEnviar.value = "Enviar";
 }
 
 
