@@ -1593,3 +1593,228 @@ footer {
     padding: 40px 25px;
   }
 }
+
+/* footer: un bloque por local + contacto */
+footer {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  gap: 30px 80px;
+  padding: 40px 40px 45px;
+}
+
+.footer-bloque h4 {
+  margin-bottom: 12px;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.footer-bloque p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--color-texto);
+}
+
+.footer-bloque i {
+  width: 16px;
+  text-align: center;
+  color: var(--color-primario);
+}
+
+.footer-bloque a {
+  color: var(--color-texto);
+}
+
+@media screen and (max-width: 850px) {
+  footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-bloque p {
+    justify-content: center;
+  }
+}
+/* menú de arriba: un ícono de Instagram que despliega las dos cuentas */
+@media screen and (min-width: 651px) {
+  .menu-principal {
+    position: relative;
+    z-index: 100;
+  }
+}
+
+.ig-menu {
+  position: relative;
+}
+
+.ig-boton {
+  padding: 0 12px;
+  font-size: 24px;
+  color: var(--color-texto);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.ig-boton:hover,
+.ig-menu.abierto .ig-boton {
+  color: var(--color-secundario);
+}
+
+.ig-lista {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 8px 0;
+  background: rgba(11, 11, 11, 0.95);
+  border: 1px solid var(--color-primario);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.3s;
+}
+
+/* puente invisible para que el menú no se cierre al bajar el mouse */
+.ig-lista::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.ig-menu:hover .ig-lista,
+.ig-menu.abierto .ig-lista {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.menu-bar .ig-lista a {
+  padding: 10px 18px;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--color-texto);
+}
+
+.menu-bar .ig-lista a:hover {
+  color: #fff;
+  background: rgba(129, 141, 121, 0.25);
+}
+
+/* en el menú del celular: las dos cuentas siempre visibles, sin desplegar */
+@media screen and (max-width: 650px) {
+  .ig-boton {
+    display: none;
+  }
+
+  .ig-lista {
+    position: static;
+    min-width: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .menu-bar .ig-lista a {
+    padding: 12px 10px;
+    font-size: 18px;
+  }
+
+  .menu-bar .ig-lista a::before {
+    content: "\f16d";
+    font-family: "Font Awesome 6 Brands";
+    margin-right: 10px;
+    color: var(--color-primario);
+  }
+}
+/* slider: foto del plato un poco más chica (solo computadora) */
+@media screen and (min-width: 851px) {
+  .imagen-productos img {
+    width: 78%;
+  }
+}/* encuentros a medida: franja fina y discreta */
+.eventos {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 22px 35px;
+  text-align: left;
+  background: rgba(11, 11, 11, 0.85);
+  border: 1px solid rgba(129, 141, 121, 0.4);
+}
+
+.eventos::before {
+  display: none;
+}
+
+.eventos i {
+  font-size: 24px;
+  color: var(--color-primario);
+}
+
+.eventos-texto {
+  flex: 1;
+}
+
+.eventos h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.eventos p {
+  max-width: none;
+  margin: 0;
+  font-size: 15px;
+  color: #d9d6cf;
+}
+
+.eventos-link {
+  white-space: nowrap;
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-primario);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-primario);
+  padding-bottom: 3px;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.eventos-link span {
+  padding-left: 8px;
+}
+
+.eventos-link:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+@media screen and (max-width: 650px) {
+  .eventos {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+    padding: 25px 20px;
+  }
+}

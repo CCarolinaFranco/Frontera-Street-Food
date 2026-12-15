@@ -25,12 +25,18 @@
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
-
         <div class="sociales">
-          <a href=""><span class="fab fa-facebook"></span></a>
-          <a href=""><span class="fab fa-instagram"></span></a>
-          <a href=""><span class="fa-brands fa-x-twitter"></span></a>
+          <div class="ig-menu js-ig-menu">
+            <button class="ig-boton js-ig-boton" type="button" aria-label="Instagram">
+              <span class="fab fa-instagram"></span>
+            </button>
+            <div class="ig-lista">
+              <a href="https://www.instagram.com/frontera.food/" target="_blank">@frontera.food</a>
+              <a href="https://www.instagram.com/estudio13.cafe/" target="_blank">@estudio13.cafe</a>
+            </div>
+          </div>
         </div>
+        
       </div>
 
       <i class="fas fa-bars" id="btnManuOpen"></i>
@@ -138,7 +144,7 @@
               <p class="local-tipo">Street food</p>
               <p class="local-texto">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae, nisi odit et tenetur porro.</p>
               <ul class="local-datos">
-                <li><i class="fa-solid fa-location-dot"></i> Dirección de Frontera</li>
+                <li><i class="fa-solid fa-location-dot"></i>Av. Pueyrredón 285 esq. Belgrano</li>
                 <li><i class="fa-regular fa-clock"></i> Horario de Frontera</li>
                 <li><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/frontera.food/" target="_blank">@frontera.food</a></li>
               </ul>
@@ -155,7 +161,7 @@
               <p class="local-tipo">Café</p>
               <p class="local-texto">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Recusandae, nisi odit et tenetur porro.</p>
               <ul class="local-datos">
-                <li><i class="fa-solid fa-location-dot"></i> Dirección de Estudio 13</li>
+                <li><i class="fa-solid fa-location-dot"></i>Av. Wenceslao y Fuerza Aérea, Tribunales Federales, Piso 13</li>
                 <li><i class="fa-regular fa-clock"></i> Horario de Estudio 13</li>
                 <li><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/estudio13.cafe/" target="_blank">@estudio13.cafe</a></li>
               </ul>
@@ -164,13 +170,15 @@
           </article>
 
         </div>
-
         <div class="eventos">
-          <i class="fa-solid fa-champagne-glasses"></i>
-          <h3>Encuentros a medida</h3>
-          <p>Abrimos nuestros espacios para cumpleaños, reuniones y celebraciones privadas. Cuéntanos qué tienes en mente y lo preparamos juntos.</p>
-          <a class="btn" href="#contacto">Escríbenos<span class="fas fa-angle-right"></span></a>
+          <i class="fa-solid fa-martini-glass"></i>
+          <div class="eventos-texto">
+            <h3>Encuentros a medida</h3>
+            <p>Abrimos nuestros espacios para reuniones y celebraciones privadas.</p>
+          </div>
+          <a class="eventos-link" href="#contacto">Escríbenos<span class="fas fa-angle-right"></span></a>
         </div>
+        
       </section>
       <!--seccion d  equipo-->
       <section id="equipo">
@@ -320,31 +328,28 @@
 
 
 <!--seccion footer-->
-
       <footer>
 
-         <div class="sociales-metodo">
-          <i class="fa-solid fa-map-location-dot"></i>
-          <span>Lorem ipsum dolor sit amet.</span>
-         </div>
+        <div class="footer-bloque">
+          <h4>Frontera</h4>
+          <p><i class="fa-solid fa-location-dot"></i> Av. Pueyrredón 285 esq. Belgrano</p>
+          <p><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/frontera.food/" target="_blank">@frontera.food</a></p>
+        </div>
 
-         <div class="sociales-metodo">
-          <i class="fa-solid fa-square-envelope"></i>
-          <span>fronterafood@fronter.com.</span>
-         </div>
+        <div class="footer-bloque">
+          <h4>Estudio 13</h4>
+          <p><i class="fa-solid fa-location-dot"></i> Av. Wenceslao y Fuerza Aérea, Piso 13</p>
+          <p><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/estudio13.cafe/" target="_blank">@estudio13.cafe</a></p>
+        </div>
 
-         <div class="sociales-metodo">
-          <i class="fa-solid fa-phone-flip"></i>
-          <span>55555555</span>
-         </div>
-
-         <div class="sociales-metodo">
-          <i class="fab fa-instagram"></i>
-          <span>@FronteraFood.</span>
-         </div>
-
+        <div class="footer-bloque">
+          <h4>Contacto</h4>
+          <p><i class="fa-solid fa-envelope"></i> fronterafood@fronter.com</p>
+          <p><i class="fa-solid fa-phone"></i> 55555555</p>
+        </div>
 
       </footer>
+ 
 
         <script src="js/main.js"></script>
   </body>
